@@ -1,32 +1,39 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import FeatureCards from "../components/FeatureCards";
+import MultiAccount from "../components/MultiAccount";
+import Batch from "../components/Batch";
+import Notification from "../components/Notification";
+import Image from "next/image";
 import {
   Check,
   Phone,
   Mail,
   MapPin,
   Clock,
-  Users,
-  Calendar,
-  FileText,
   Shield,
   Star,
   ChevronRight,
   Award,
-  Heart,
   Stethoscope,
-  BarChart3,
-  Activity,
   UserCheck,
   Zap,
   Info,
   Settings,
   DollarSign,
   House,
+  CreditCard,
+  PiggyBank,
+  Wallet,
+  Calendar,
+  ClipboardList,
+  Target,
+  Bell,
+  BookText,
+  ArrowRight,
 } from "lucide-react";
 import Link from "next/link";
-
 export default function Home() {
   const logos = [
     "/adidas.png",
@@ -630,65 +637,395 @@ export default function Home() {
               className="text-3xl md:text-4xl font-bold mb-4"
               style={{ color: "#144a6c" }}
             >
-              Our Services
+              Our Results in Numbers
             </h2>
             <p
               className="text-lg max-w-3xl mx-auto"
               style={{ color: "#4e758d" }}
             >
-              Comprehensive healthcare management solutions tailored to your
-              needs
+              Discover the real impact Payble has made on budgeting, saving, <br /> and financial health across our growing community.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {/* Card 1 */}
-            <div className="bg-white p-6 rounded-xl flex flex-col gap-5">
-              <h3 className="text-lg font-semibold text-start">
-                <span className="text-[#0083FD] text-4xl font-normal">80%</span><br />
-                <span className="text-[#cecece] font-normal text-2xl text-start mt-2">Of Users Save More Each Month</span>
-               
-              </h3>
-              <p className="text-gray-400 text-md text-start font-bold mt-[50px]">
-                Our AI-powered budgeting tools help users save an average of 20% more by identifying areas for spending reduction.
-              </p>
+
+            <div className="relative bg-white p-6 rounded-xl overflow-hidden">
+              {/* Background dots with gradient masking from right to left */}
+              <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                  backgroundImage: "url('/dots.jpg')",
+                  backgroundRepeat: 'repeat',
+                  backgroundSize: '38.5px',
+                  opacity: 0.2,
+                  maskImage: "linear-gradient(to right, transparent 40%, black 150%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 40%, black 100%)",
+                }}
+              ></div>
+
+              {/* Foreground Content */}
+              <div className="relative z-10 flex flex-col gap-5 text-start">
+                <h3 className="text-lg font-semibold">
+                  <span className="text-[#0083FD] text-4xl font-normal">80%</span><br />
+                  <span className="text-[#cecece] font-normal text-2xl mt-2">Of Users Save More Each Month</span>
+                </h3>
+                <p className="text-gray-400 text-md font-bold mt-[50px]">
+                  Our AI-powered budgeting tools help users save an average of 20% more by identifying areas for spending reduction.
+                </p>
+              </div>
             </div>
 
-            {/* Card 2 */}
-            <div className="bg-white p-6 rounded-xl flex flex-col gap-5">
-              <h3 className="text-lg font-semibold text-start">
-                <span className="text-[#63B95D] text-4xl font-normal">$1.6M +</span><br />
-                <span className="text-[#cecece] font-normal text-2xl text-start mt-2">Saved in Goals</span>
-              </h3>
-              <p className="text-gray-400 text-md text-start font-bold mt-[50px]">
-                Payble users have collectively saved over half a million dollars toward their financial goals, from vacations to emergency funds.
-              </p>
+            {/* CARD 2 */}
+            <div className="relative bg-white p-6 rounded-xl overflow-hidden">
+              <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                  backgroundImage: "url('/dots.jpg')",
+                  backgroundRepeat: 'repeat',
+                  backgroundSize: '38.5px',
+                  opacity: 0.2,
+                  maskImage: "linear-gradient(to right, transparent 40%, black 150%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 40%, black 100%)",
+                }}
+              ></div>
+              <div className="relative z-10 flex flex-col gap-5 text-start">
+                <h3 className="text-lg font-semibold">
+                  <span className="text-[#63B95D] text-4xl font-normal">$1.6M +</span><br />
+                  <span className="text-[#cecece] font-normal text-2xl mt-2">Saved in Goals</span>
+                </h3>
+                <p className="text-gray-400 text-md font-bold mt-[50px]">
+                  Payble users have collectively saved over half a million dollars toward their financial goals, from vacations to emergency funds.
+                </p>
+              </div>
             </div>
 
-            {/* Card 3 */}
-            <div className="bg-white p-6 rounded-xl flex flex-col gap-5">
-              <h3 className="text-lg font-semibold text-start">
-                <span className="text-[#FFC36A] text-4xl font-normal">95%</span><br />
-                 <span className="text-[#cecece] font-normal text-2xl text-start mt-2">of Users Report Less Financial Stress</span>
-              </h3>
-              <p className="text-gray-400 text-md text-start font-bold mt-[50px]">
-                With real-time tracking and personalized financial insights, all our users experience greater peace of mind with their finances.
-              </p>
+            {/* CARD 3 */}
+            <div className="relative bg-white p-6 rounded-xl overflow-hidden">
+              <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                  backgroundImage: "url('/dots.jpg')",
+                  backgroundRepeat: 'repeat',
+                  backgroundSize: '38.5px',
+                  opacity: 0.2,
+                  maskImage: "linear-gradient(to right, transparent 40%, black 150%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 40%, black 100%)",
+                }}
+              ></div>
+              <div className="relative z-10 flex flex-col gap-5 text-start">
+                <h3 className="text-lg font-semibold">
+                  <span className="text-[#FFC36A] text-4xl font-normal">95%</span><br />
+                  <span className="text-[#cecece] font-normal text-2xl mt-2">of Users Report Less Financial Stress</span>
+                </h3>
+                <p className="text-gray-400 text-md font-bold mt-[50px]">
+                  With real-time tracking and personalized financial insights, all our users experience greater peace of mind with their finances.
+                </p>
+              </div>
             </div>
 
-            {/* Card 4 */}
-            <div className="g-white p-6 rounded-xl flex flex-col gap-5">
-              <h3 className="text-lg font-semibold text-start">
-                <span className="text-[#B742BD] text-4xl font-normal">2.8M +</span><br />
-                <span className="text-[#cecece] font-normal text-2xl text-start mt-2"> Transactions Tracked</span>
-              </h3>
-              <p className="text-gray-400 text-md text-start font-bold mt-[50px]">
-                Payble has helped users monitor over a million transactions, giving them full visibility and control over their spending habits.
-              </p>
+            {/* CARD 4 */}
+            <div className="relative bg-white p-6 rounded-xl overflow-hidden">
+              <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                  backgroundImage: "url('/dots.jpg')",
+                  backgroundRepeat: 'repeat',
+                  backgroundSize: '38.5px',
+                  opacity: 0.2,
+                  maskImage: "linear-gradient(to right, transparent 40%, black 150%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 40%, black 100%)",
+                }}
+              ></div>
+              <div className="relative z-10 flex flex-col gap-5 text-start">
+                <h3 className="text-lg font-semibold">
+                  <span className="text-[#B742BD] text-4xl font-normal">2.8M +</span><br />
+                  <span className="text-[#cecece] font-normal text-2xl mt-2">Transactions Tracked</span>
+                </h3>
+                <p className="text-gray-400 text-md font-bold mt-[50px]">
+                  Payble has helped users monitor over a million transactions, giving them full visibility and control over their spending habits.
+                </p>
+              </div>
             </div>
+
           </div>
         </section>
       </div>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          {/* Label */}
+          <div className="inline-block mb-4 px-3 py-1 text-sm rounded-full bg-green-50 text-green-700 border border-green-100">
+            • Financial Roadblocks
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-3xl font-semibold mb-3">
+            Struggle Financial Situations?
+          </h2>
+          <p className="text-gray-500 max-w-2xl mx-auto mb-16">
+            We get it. Payble simplifies the process of tracking, budgeting, and saving, so you can stress less.
+          </p>
+
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            {/* Problems */}
+            <div className="bg-[#FAFAFA] rounded-xl p-6 text-left relative shadow-sm border">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-md font-semibold text-black">Problems</h3>
+                <div className="flex space-x-2 text-red-500 gap-4">
+
+                  <CreditCard size={20} />
+                  <Wallet size={20} />
+                  <BookText size={20} />
+                </div>
+              </div>
+              <ul className="text-sm text-gray-700 space-y-2">
+                <li><span className="inline-block w-2 h-2 bg-red-500 rounded-full mr-2"></span>Struggling to track all your expenses in one place?</li>
+                <li><span className="inline-block w-2 h-2 bg-red-500 rounded-full mr-2"></span>Overspending without realizing it?</li>
+                <li><span className="inline-block w-2 h-2 bg-red-500 rounded-full mr-2"></span>Difficult to save for long-term goals?</li>
+              </ul>
+              <ArrowRight className="absolute right-[-22px] top-1/2 transform -translate-y-1/2 text-[#000] bg-white rounded-full shadow-lg" size={40} />
+            </div>
+
+            {/* Handle */}
+            <div className="bg-[#FAFAFA] rounded-xl p-6 text-left relative shadow-sm border">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-md font-semibold text-black">Handle</h3>
+                <div className="flex space-x-2 text-blue-500 gap-4">
+                  <Calendar size={20} className="text-blue-500" />
+                  <CreditCard size={20} className="text-orange-500" />
+                  <ClipboardList size={20} className="text-green-500" />
+                </div>
+              </div>
+              <ul className="text-sm text-gray-700 space-y-2">
+                <li><span className="inline-block w-2 h-2 bg-blue-500 rounded-full mr-2"></span>Managing multiple accounts can feel overwhelming.</li>
+                <li><span className="inline-block w-2 h-2 bg-blue-500 rounded-full mr-2"></span>Without real-time updates, it’s easy to lose track of spending.</li>
+                <li><span className="inline-block w-2 h-2 bg-blue-500 rounded-full mr-2"></span>Saving for long-term goals requires consistency and planning.</li>
+              </ul>
+              <ArrowRight className="absolute right-[-22px] top-1/2 transform -translate-y-1/2 text-[#000] bg-white rounded-full shadow-lg" size={40} />
+            </div>
+
+            {/* Solutions */}
+            <div className="bg-[#FAFAFA] rounded-xl p-6 text-left relative shadow-sm border">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-md font-semibold text-black">Solutions</h3>
+                <div className="flex space-x-2 text-green-500 gap-4">
+                  <PiggyBank size={20} />
+                  <Bell size={20} className="text-purple-500" />
+                  <ClipboardList size={20} className="text-blue-500" />
+                </div>
+              </div>
+              <ul className="text-sm text-gray-700 space-y-2">
+                <li><span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>Payble integrates all your accounts in one dashboard.</li>
+                <li><span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>Receive real-time alerts when you’re approaching your budget limits.</li>
+                <li><span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>Set custom savings goals and let AI automate the path to reaching them.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div> <FeatureCards /></div>
+      <div> <MultiAccount /></div>
+      <div> <Batch /></div>
+      <section className="bg-white py-20 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-4">Optimize Your Savings Journey</h2>
+          <p className="text-gray-600 mb-12 max-w-2xl mx-auto">
+            Whether it’s a vacation or an emergency fund, we’ll help you get there faster.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Card 1 */}
+            <div className="bg-blue-50 p-6 rounded-xl shadow-sm" style={{
+              width: '100%',
+              height: '100%',
+              backgroundColor: 'transparent',
+              backgroundImage: `
+      linear-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, rgb(229, 243, 255) 1px)
+    `,
+              backgroundPosition: '-2px -2px, -2px -2px, -1px -1px, -1px -1px',
+              backgroundSize: '100px 100px, 100px 100px, 20px 20px, 20px 20px',
+              borderRadius: '12px',
+            }}>
+              <div className="bg-[url('/main.png')] bg-contain bg-center bg-no-repeat h-[300px] w-[350px]"></div>
+              <h3 className="font-semibold text-lg">Savings Goals</h3>
+              <p className="text-sm text-gray-600">Set, track, and achieve your financial goals with ease.</p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-green-50 p-6 rounded-xl shadow-sm" style={{
+              backgroundColor: "transparent",
+              backgroundImage: `
+      linear-gradient(rgba(255,255,255,0.8) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,255,255,0.8) 2px, transparent 2px),
+      linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.8) 1px, rgb(237,248,236) 1px)
+    `,
+              backgroundPosition: "-2px -2px, -2px -2px, -1px -1px, -1px -1px",
+              backgroundSize: "100px 100px, 100px 100px, 20px 20px, 20px 20px",
+            }}>
+              <div className="bg-[url('/text.png')] bg-contain bg-center bg-no-repeat h-[300px] w-[350px]"></div>
+              <h3 className="font-semibold text-lg">AI Savings Recommendations</h3>
+              <p className="text-sm text-gray-600">Get personalized insights to boost your savings.</p>
+            </div>
+
+            {/* Card 3 */}
+            <div
+              className="relative bg-orange-50 p-6 rounded-xl shadow-sm w-100 h-[420px] flex flex-col items-center justify-between"
+              style={{
+                backgroundColor: 'transparent',
+                backgroundImage: `
+      linear-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, rgb(255, 245, 229) 1px)
+    `,
+                backgroundPosition: '-2px -2px, -2px -2px, -1px -1px, -1px -1px',
+                backgroundSize: '100px 100px, 100px 100px, 20px 20px, 20px 20px',
+              }}
+            >
+              {/* Outer Circle */}
+              <div className="relative w-48 h-48" style={{
+                backgroundColor: 'rgba(255, 153, 0, 0.05)',
+                borderRadius: '240px',
+                transform: 'translate(-3%, 23%)',
+                transformOrigin: '50% 50% 0px',
+                opacity: 1,
+              }}
+              >
+                {/* Center Piggy Bank */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center">
+                    <svg
+                      className="w-8 h-8 text-orange-500"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M5 8a3 3 0 016 0v1h1a3 3 0 012.995 2.824L15 12a3 3 0 01-3 3h-1a3 3 0 01-3-3v-1a3 3 0 01-3-3z" />
+                    </svg>
+                  </div>
+                  <div className="text-xs font-bold text-gray-600 bg-[#fff] p-2 rounded-full w-[60px]">+$25.50</div>
+                </div>
+
+                {/* Top Left */}
+
+                <div className="absolute -top-6 -left-4 flex flex-col items-center">
+                  <div className="rounded-full p-2 bg-white" style={{ border: '2px solid #D0E3BB' }}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      className="w-6 h-6 text-green-600"
+                    >
+                      <g opacity="0.2">
+                        <path d="M232,88,216.93,201.06A8,8,0,0,1,209,208H47a8,8,0,0,1-7.93-6.94L24,88Z" />
+                      </g>
+                      <path d="M136,120v56a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm36.84-.8-5.6,56A8,8,0,0,0,174.4,184a7.32,7.32,0,0,0,.81,0,8,8,0,0,0,7.95-7.2l5.6-56a8,8,0,0,0-15.92-1.6Zm-89.68,0a8,8,0,0,0-15.92,1.6l5.6,56a8,8,0,0,0,8,7.2,7.32,7.32,0,0,0,.81,0,8,8,0,0,0,7.16-8.76ZM239.93,89.06,224.86,202.12A16.06,16.06,0,0,1,209,216H47a16.06,16.06,0,0,1-15.86-13.88L16.07,89.06A8,8,0,0,1,24,80H68.37L122,18.73a8,8,0,0,1,12,0L187.63,80H232a8,8,0,0,1,7.93,9.06ZM89.63,80h76.74L128,36.15ZM222.86,96H33.14L47,200H209Z" />
+                    </svg>
+
+                  </div>
+                  <div className="text-xs font-bold text-gray-600 bg-[#fff] p-2 rounded-full w-[60px]">-$0.75</div>
+                </div>
+                <div className="absolute -bottom-4 -left-4 flex flex-col items-center">
+                  <div className="rounded-full p-2 bg-white" style={{ border: '2px solid #87B4E2' }}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      className="w-6 h-6 text-blue-500"
+                    >
+                      <g opacity="0.2">
+                        <path d="M168,56V216H56V56A16,16,0,0,1,72,40h80A16,16,0,0,1,168,56Z" />
+                      </g>
+                      <path d="M241,69.66,221.66,50.34a8,8,0,0,0-11.32,11.32L229.66,81A8,8,0,0,1,232,86.63V168a8,8,0,0,1-16,0V128a24,24,0,0,0-24-24H176V56a24,24,0,0,0-24-24H72A24,24,0,0,0,48,56V208H32a8,8,0,0,0,0,16H192a8,8,0,0,0,0-16H176V120h16a8,8,0,0,1,8,8v40a24,24,0,0,0,48,0V86.63A23.85,23.85,0,0,0,241,69.66ZM64,208V56a8,8,0,0,1,8-8h80a8,8,0,0,1,8,8V208Zm80-96a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,112Z" />
+                    </svg>
+
+                  </div>
+                  <div className="text-xs font-bold text-gray-600 bg-[#fff] p-2 rounded-full w-[60px]">-$1.25</div>
+                </div>
+
+                {/* Bottom Right – Optional 4th */}
+                <div className="absolute -bottom-4 -right-4 flex flex-col items-center">
+                  <div className="rounded-full p-2 bg-white" style={{ border: '2px solid #F5CDD1' }}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      className="w-6 h-6 text-purple-500"
+                    >
+                      <g opacity="0.2">
+                        <path d="M208,88v48a88,88,0,0,1-51.3,80H83.3A88,88,0,0,1,32,136V88Z" />
+                      </g>
+                      <path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z" />
+                    </svg>
+
+                  </div>
+                  <div className="text-xs font-bold text-gray-600 bg-[#fff] p-2 rounded-full w-[60px]">-$0.60</div>
+                </div>
+              </div>
+
+              {/* Title and Description */}
+              <div className="text-center mt-6">
+                <h3 className="font-semibold text-lg text-gray-800">Round-Up Savings</h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Save small amounts automatically with every purchase.
+                </p>
+              </div>
+            </div>
+
+
+
+
+            {/* Optional Empty / Placeholder */}
+            <div></div>
+          </div>
+          <div className="flex gap-5">
+            {/* Card 4 */}
+            <div className="bg-blue-100 p-6 rounded-xl shadow-sm w-full" style={{
+              backgroundColor: 'transparent',
+              backgroundImage: `
+      linear-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, rgb(250, 250, 250) 1px)
+    `,
+              backgroundPosition: '-2px -2px, -2px -2px, -1px -1px, -1px -1px',
+              backgroundSize: '100px 100px, 100px 100px, 20px 20px, 20px 20px',
+            }}>
+              <div className="bg-[url('/carts.png')] bg-contain bg-center bg-no-repeat h-[300px] w-[500px]"></div>
+              <h3 className="font-semibold text-lg">Automated Savings Transfers</h3>
+              <p className="text-sm text-gray-600">Automate your savings for stress-free financial growth.</p>
+            </div>
+
+            {/* Card 5 */}
+            <div className="bg-purple-100 p-6 rounded-xl shadow-sm w-full" style={{
+              backgroundColor: 'transparent',
+              backgroundImage: `
+      linear-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+      linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 1px, rgb(248, 236, 248) 1px)
+    `,
+              backgroundPosition: '-2px -2px, -2px -2px, -1px -1px, -1px -1px',
+              backgroundSize: '100px 100px, 100px 100px, 20px 20px, 20px 20px',
+            }}>
+              <div className="bg-[url('/charted.png')] bg-contain bg-center bg-no-repeat h-[300px] w-[600px]"></div>
+              <h3 className="font-semibold text-lg">Goal Progress Tracking</h3>
+              <p className="text-sm text-gray-600">Watch your savings grow with real-time progress updates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+     {/* alert */}
+     <Notification/>
+
+
 
       {/* Why Choose Us Section */}
       <section
